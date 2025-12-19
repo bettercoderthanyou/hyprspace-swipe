@@ -68,9 +68,9 @@ static char* get_default_socket_path(void)
 		fatal_error("Unable to determine user information for default socket path");
 
 	const char* username = pw->pw_name;
-	size_t len = snprintf(NULL, 0, "/tmp/bobko.aerospace-%s.sock", username);
+	size_t len = snprintf(NULL, 0, "/tmp/com.barut.hyprspace-%s.sock", username);
 	char* path = malloc(len + 1);
-	snprintf(path, len + 1, "/tmp/bobko.aerospace-%s.sock", username);
+	snprintf(path, len + 1, "/tmp/com.barut.hyprspace-%s.sock", username);
 	return path;
 }
 

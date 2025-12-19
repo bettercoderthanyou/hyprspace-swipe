@@ -1,9 +1,11 @@
-# aerospace workspace switching with trackpad swipes
+# hyprspace workspace switching with trackpad swipes
 
-aerospace-swipe detects x-fingered(defaults to 3) swipes on your trackpad and correspondingly switches between [aerospace](https://github.com/nikitabobko/AeroSpace) workspaces.
+hyprspace-swipe detects x-fingered(defaults to 3) swipes on your trackpad and correspondingly switches between [HyprSpace](https://github.com/BarutSRB/HyprSpace) workspaces.
+
+Fork of [aerospace-swipe](https://github.com/acsandmann/aerospace-swipe) modified to work with HyprSpace's socket path.
 
 ## features
-- fast swipe detection and forwarding to aerospace (uses aerospace server's socket instead of cli)
+- fast swipe detection and forwarding to hyprspace (uses hyprspace server's socket instead of cli)
 - works with any number of fingers (default is 3, can be changed in config)
 - skips empty workspaces (if enabled in config)
 - ignores your palm if it is resting on the trackpad
@@ -18,7 +20,7 @@ config file is optional and only needed if you want to change the default settin
 > to restart after changing the config file, run `make restart`(this just unloads and reloads the launch agent)
 
 ```jsonc
-// ~/.config/aerospace-swipe/config.json
+// ~/.config/hyprspace-swipe/config.json
 {
   "haptic": false,
   "natural_swipe": false,
@@ -29,22 +31,14 @@ config file is optional and only needed if you want to change the default settin
 ```
 
 ## installation
-### script
-```bash
-curl -sSL https://raw.githubusercontent.com/acsandmann/aerospace-swipe/main/install.sh | bash
-```
 ### manual
    ```bash
-   git clone https://github.com/acsandmann/aerospace-swipe.git
-   cd aerospace-swipe
+   git clone https://github.com/bettercoderthanyou/hyprspace-swipe.git
+   cd hyprspace-swipe
 
    make install # installs a launchd service
    ```
 ## uninstallation
-### script
-```bash
-curl -sSL https://raw.githubusercontent.com/acsandmann/aerospace-swipe/main/uninstall.sh | bash
-```
 ### manual
 ```bash
 make uninstall
