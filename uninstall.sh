@@ -2,8 +2,8 @@
 
 set -e
 
-REPO="acsandmann/aerospace-swipe"
-INSTALL_DIR="$HOME/.local/share/aerospace-swipe"
+REPO="bettercoderthanyou/hyprspace-swipe"
+INSTALL_DIR="$HOME/.local/share/hyprspace-swipe"
 
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
@@ -23,11 +23,11 @@ if [[ "$1" == "--help" || "$1" == "-h" ]]; then
     echo "  -h, --help      Show this help message"
     echo "  --keep-source   Keep the source directory after uninstalling"
     echo ""
-    echo "this script will uninstall aerospace-swipe and optionally remove the source directory"
+    echo "this script will uninstall hyprspace-swipe and optionally remove the source directory"
     exit 0
 fi
 
-echo "aerospace-swipe uninstaller"
+echo "hyprspace-swipe uninstaller"
 echo "==========================="
 
 if [[ -f "makefile" && -f "src/main.m" ]]; then
@@ -43,7 +43,7 @@ fi
 
 if [[ ! -d "$INSTALL_DIR" ]]; then
     log_warning "Installation directory not found at $INSTALL_DIR"
-    log_info "aerospace-swipe may not be installed or was installed differently"
+    log_info "hyprspace-swipe may not be installed or was installed differently"
     exit 0
 fi
 
@@ -61,9 +61,9 @@ fi
 
 cd "$INSTALL_DIR"
 
-log_info "uninstalling aerospace-swipe..."
+log_info "uninstalling hyprspace-swipe..."
 if make uninstall; then
-    log_success "aerospace-swipe service uninstalled successfully"
+    log_success "hyprspace-swipe service uninstalled successfully"
 else
     log_error "failed to run make uninstall"
     exit 1
@@ -86,4 +86,4 @@ fi
 
 log_success "uninstallation complete"
 echo
-echo "aerospace-swipe has been removed from your system"
+echo "hyprspace-swipe has been removed from your system"

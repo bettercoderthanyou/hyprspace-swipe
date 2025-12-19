@@ -5,13 +5,13 @@ LDLIBS = -ldl
 TARGET = swipe
 
 LAUNCH_AGENTS_DIR = $(HOME)/Library/LaunchAgents
-PLIST_FILE = com.acsandmann.swipe.plist
-PLIST_TEMPLATE = com.acsandmann.swipe.plist.in
+PLIST_FILE = com.hyprspace.swipe.plist
+PLIST_TEMPLATE = com.hyprspace.swipe.plist.in
 
 SRC_FILES = src/aerospace.c src/yyjson.c src/haptic.c src/event_tap.m src/main.m
 
 BINARY = swipe
-BINARY_NAME = AerospaceSwipe
+BINARY_NAME = HyprspaceSwipe
 APP_BUNDLE = $(BINARY_NAME).app
 APP_CONTENTS = $(APP_BUNDLE)/Contents
 APP_MACOS = $(APP_CONTENTS)/MacOS
@@ -40,7 +40,7 @@ bundle: $(BINARY)
 	@echo '    <key>CFBundleExecutable</key>' >> $(INFO_PLIST)
 	@echo '    <string>$(BINARY_NAME)</string>' >> $(INFO_PLIST)
 	@echo '    <key>CFBundleIdentifier</key>' >> $(INFO_PLIST)
-	@echo '    <string>com.example.swipe</string>' >> $(INFO_PLIST)
+	@echo '    <string>com.hyprspace.swipe</string>' >> $(INFO_PLIST)
 	@echo '    <key>CFBundleName</key>' >> $(INFO_PLIST)
 	@echo '    <string>$(BINARY_NAME)</string>' >> $(INFO_PLIST)
 	@echo '    <key>CFBundlePackageType</key>' >> $(INFO_PLIST)

@@ -2,8 +2,8 @@
 
 set -e
 
-REPO="acsandmann/aerospace-swipe"
-INSTALL_DIR="$HOME/.local/share/aerospace-swipe"
+REPO="bettercoderthanyou/hyprspace-swipe"
+INSTALL_DIR="$HOME/.local/share/hyprspace-swipe"
 
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
@@ -21,7 +21,7 @@ if [[ -f "makefile" && -f "src/main.m" ]]; then
     exit 0
 fi
 
-log_info "downloading aerospace-swipe..."
+log_info "downloading hyprspace-swipe..."
 
 mkdir -p "$INSTALL_DIR"
 
@@ -42,9 +42,9 @@ fi
 
 cd "$SOURCE_DIR"
 
-log_info "installing aerospace-swipe..."
+log_info "installing hyprspace-swipe..."
 make install
 
 log_success "installation complete"
 echo
-echo "aerospace-swipe has been installed and should start automatically upon being given accessibility permission (it will prompt you)"
+echo "hyprspace-swipe has been installed and should start automatically upon being given accessibility permission (it will prompt you)"

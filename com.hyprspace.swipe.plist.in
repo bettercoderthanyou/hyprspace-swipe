@@ -3,7 +3,7 @@
 <plist version="1.0">
   <dict>
     <key>Label</key>
-    <string>com.acsandmann.swipe</string>
+    <string>com.hyprspace.swipe</string>
 
     <key>ProgramArguments</key>
     <array>
