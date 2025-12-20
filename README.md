@@ -6,7 +6,7 @@ Fork of [aerospace-swipe](https://github.com/acsandmann/aerospace-swipe) modifie
 
 ## features
 - fast swipe detection and forwarding to hyprspace (uses hyprspace server's socket instead of cli)
-- works with any number of fingers (default is 3, can be changed in config)
+- works with any number of fingers (default is 3, supports multiple finger counts e.g. `[3, 4]`)
 - skips empty workspaces (if enabled in config)
 - ignores your palm if it is resting on the trackpad
 - haptics on swipe (this is off by default)
@@ -26,7 +26,7 @@ config file is optional and only needed if you want to change the default settin
   "natural_swipe": false,
   "wrap_around": true,
   "skip_empty": true,
-  "fingers": 3
+  "fingers": 3          // or use an array: [3, 4] to support both 3 and 4 finger swipes
 }
 ```
 

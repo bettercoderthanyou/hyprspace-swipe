@@ -14,7 +14,8 @@ typedef struct {
 	bool wrap_around;
 	bool haptic;
 	bool skip_empty;
-	int fingers;
+	int fingers[4];
+	int fingers_count;
 	int swipe_tolerance;
 	float distance_pct; // distance
 	float velocity_pct; // velocity
@@ -37,7 +38,8 @@ static Config default_config()
 	config.wrap_around = true;
 	config.haptic = false;
 	config.skip_empty = true;
-	config.fingers = 3;
+	config.fingers[0] = 3;
+	config.fingers_count = 1;
 	config.swipe_tolerance = 0;
 	config.distance_pct = 0.08f; // ≥8 % travel triggers
 	config.velocity_pct = 0.30f; // ≥0.30 × w pts / s triggers
@@ -91,7 +93,7 @@ static Config load_config()
 	struct passwd* pw = getpwuid(getuid());
 	if (pw) {
 		snprintf(fallback_path, sizeof(fallback_path),
-			"%s/.config/aerospace-swipe/config.json", pw->pw_dir);
+			"%s/.config/hyprspace-swipe/config.json", pw->pw_dir);
 		paths[1] = fallback_path;
 	}
 
@@ -134,8 +136,21 @@ static Config load_config()
 		config.skip_empty = yyjson_get_bool(item);
 
 	item = yyjson_obj_get(root, "fingers");
-	if (item && yyjson_is_int(item))
-		config.fingers = (int)yyjson_get_int(item);
+	if (item) {
+		if (yyjson_is_int(item)) {
+			config.fingers[0] = (int)yyjson_get_int(item);
+			config.fingers_count = 1;
+		} else if (yyjson_is_arr(item)) {
+			size_t idx, max;
+			yyjson_val *val;
+			config.fingers_count = 0;
+			yyjson_arr_foreach(item, idx, max, val) {
+				if (yyjson_is_int(val) && config.fingers_count < 4) {
+					config.fingers[config.fingers_count++] = (int)yyjson_get_int(val);
+				}
+			}
+		}
+	}
 
 	item = yyjson_obj_get(root, "swipe_tolerance");
 	if (item && yyjson_is_int(item))

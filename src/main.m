@@ -15,6 +15,13 @@ static pthread_mutex_t g_gesture_mutex = PTHREAD_MUTEX_INITIALIZER;
 static gesture_ctx g_gesture_ctx = { 0 };
 static CFMutableDictionaryRef g_tracks = NULL;
 
+static bool is_valid_finger_count(int count) {
+	for (int i = 0; i < g_config.fingers_count; i++) {
+		if (g_config.fingers[i] == count) return true;
+	}
+	return false;
+}
+
 static void switch_workspace(const char* ws)
 {
 	if (g_config.skip_empty || g_config.wrap_around) {
@@ -197,7 +204,7 @@ static void gestureCallback(touch* touches, int count)
 			goto unlock;
 	}
 
-	if (count != g_config.fingers) {
+	if (!is_valid_finger_count(count)) {
 		if (ctx->state == GS_ARMED)
 			ctx->state = GS_IDLE;
 
@@ -347,8 +354,13 @@ int main(int argc, const char* argv[])
 		NSLog(@"Accessibility permission granted. Continuing app initialization...");
 
 		g_config = load_config();
-		NSLog(@"Loaded config: fingers=%d, skip_empty=%s, wrap_around=%s, haptic=%s, swipe_left='%s', swipe_right='%s'",
-			g_config.fingers,
+		NSMutableString *fingersStr = [NSMutableString stringWithString:@"["];
+		for (int i = 0; i < g_config.fingers_count; i++) {
+			[fingersStr appendFormat:@"%d%s", g_config.fingers[i], i < g_config.fingers_count - 1 ? ", " : ""];
+		}
+		[fingersStr appendString:@"]"];
+		NSLog(@"Loaded config: fingers=%@, skip_empty=%s, wrap_around=%s, haptic=%s, swipe_left='%s', swipe_right='%s'",
+			fingersStr,
 			g_config.skip_empty ? "YES" : "NO",
 			g_config.wrap_around ? "YES" : "NO",
 			g_config.haptic ? "YES" : "NO",
